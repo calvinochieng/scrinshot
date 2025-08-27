@@ -1,0 +1,497 @@
+    :root {
+      --bg-dark: #121212;
+      --text-light: #e0e0e0;
+      --accent: #4a00e0;
+      --card-bg: #1e1e1e;
+      --border: #333;
+      --btn-primary: #4a00e0;
+      --btn-secondary: #2563eb;
+      --btn-danger: #dc2626;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    header {
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-dark);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .upload-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .upload-btn {
+      background: var(--btn-primary);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9em;
+      transition: background 0.2s;
+    }
+
+    .upload-btn:hover {
+      background: #3700b3;
+    }
+
+    .remove-btn {
+      background: var(--btn-danger);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9em;
+      transition: background 0.2s;
+      display: none;
+    }
+
+    .remove-btn:hover {
+      background: #b91c1c;
+    }
+    /* Image Removal Toolbar */
+    /* Initially hide the toolbar */
+    #image-removal-toolbar {
+      opacity: 0;
+      transform: scale(0.8);
+      /* Ensure it's still clickable when transitioning to visible */
+      pointer-events: none;
+    }
+
+    /* Show toolbar on hover over the image container */
+    #image-container:hover #image-removal-toolbar {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto; /* Enable interactions when visible */
+    }
+
+    /* Show toolbar if anything inside the image container has focus */
+    #image-container:focus-within #image-removal-toolbar {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    #image-removal-toolbar {
+      transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+    }
+
+    /* Image Removal Toolbar */
+
+
+
+    .main-container {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .preview-area {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #050710 0%, #120b18 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .scene-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 90%;
+      max-height: 90vh;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      background: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .image-container {
+      position: absolute;
+      cursor: move;
+      user-select: none;
+      border: 2px dashed #4a00e0;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+
+    .image-container:hover {
+      border-color: #7c3aed;
+      box-shadow: 0 4px 12px rgba(74, 0, 224, 0.3);
+    }
+
+    .image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .resize-handle {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: #4a00e0;
+      border: 2px solid white;
+      border-radius: 50%;
+      cursor: nwse-resize;
+      z-index: 10;
+      opacity: 0.8;
+      transition: all 0.2s ease;
+    }
+
+    .resize-handle:hover {
+      opacity: 1;
+      transform: scale(1.2);
+      background: #7c3aed;
+    }
+
+    .resize-handle.top-left { top: -7px; left: -7px; cursor: nwse-resize; }
+    .resize-handle.top-right { top: -7px; right: -7px; cursor: nesw-resize; }
+    .resize-handle.bottom-left { bottom: -7px; left: -7px; cursor: nesw-resize; }
+    .resize-handle.bottom-right { bottom: -7px; right: -7px; cursor: nwse-resize; }
+
+    .sidebar {
+      width: 320px;
+      background: var(--bg-dark);
+      padding: 20px;
+      border-left: 1px solid var(--border);
+      overflow-y: auto;
+    }
+
+    .section {
+      margin-bottom: 30px;
+    }
+
+    .section h3 {
+      color: #fff;
+      margin-bottom: 15px;
+      font-size: 1.1em;
+      font-weight: 600;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text-light);
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9em;
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      background: #2a2a2a;
+      transform: translateY(-1px);
+    }
+
+    .btn.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .color-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .color-picker-input {
+      width: 60px;
+      height: 40px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      background: transparent;
+      transition: all 0.2s ease;
+    }
+    
+    .color-picker-input:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 0 3px rgba(74, 0, 224, 0.3);
+    }
+    
+    .color-picker-input::-webkit-color-swatch {
+      border: none;
+      border-radius: 6px;
+    }
+    
+    .color-picker-input::-moz-color-swatch {
+      border: none;
+      border-radius: 6px;
+    }
+    
+    #color-value {
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      color: #ccc;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .image-backgrounds {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .img-bg-option {
+      width: 100%;
+      height: 60px;
+      border-radius: 8px;
+      cursor: pointer;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background-size: cover;
+      background-position: center;
+      transition: all 0.2s ease;
+    }
+
+    .img-bg-option:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    .img-bg-option.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(74, 0, 224, 0.3);
+    }
+
+    .gradient-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .gradient-option {
+      width: 100%;
+      height: 50px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .gradient-option:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    .gradient-option.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(74, 0, 224, 0.3);
+    }
+
+    .gradient-option[data-gradient="purple-blue"] {
+      background: linear-gradient(135deg, #9b59b6, #3498db);
+    }
+
+    .gradient-option[data-gradient="pink-purple"] {
+      background: linear-gradient(135deg, #e91e63, #9c27b0);
+    }
+
+    .gradient-option[data-gradient="orange-yellow"] {
+      background: linear-gradient(135deg, #ff9800, #ffeb3b);
+    }
+
+    .gradient-option[data-gradient="blue-teal"] {
+      background: linear-gradient(135deg, #2196F3, #009688);
+    }
+
+/* Plugins */
+
+/* ... existing CSS ... */
+
+  /* --- INTERNAL EFFECTS --- */
+  /* Effect: Basic Skew */
+  .effect-skew-basic {
+    transform: skewX(-10deg) skewY(5deg);
+    /* Optional: Add transition for smoother application/removal */
+    transition: transform 0.2s ease-in-out;
+  }
+
+  /* Effect: Glow Blue */
+  .effect-glow-blue {
+    filter: drop-shadow(0 0 8px rgba(33, 150, 243, 0.8));
+    /* Optional: Add transition for smoother application/removal */
+    transition: filter 0.2s ease-in-out;
+  }
+
+  /* Effect: Vintage */
+  .effect-vintage {
+    filter: sepia(50%) contrast(120%) saturate(150%);
+    /* Optional: Add transition for smoother application/removal */
+    transition: filter 0.2s ease-in-out;
+  }
+
+  /* Effect: 3D Tilt */
+  .effect-3d-tilt {
+    transform: perspective(800px) rotateY(15deg) rotateX(5deg);
+    /* Optional: Add transition for smoother application/removal */
+    transition: transform 0.2s ease-in-out;
+  }
+  /* --- END INTERNAL EFFECTS --- */
+
+/* ... potentially more existing CSS ... */
+
+
+/* end of plugins */
+
+    footer {
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-dark);
+      border-top: 1px solid var(--border);
+    }
+
+    .preset-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .preset-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text-light);
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9em;
+      transition: all 0.2s;
+    }
+
+    .preset-btn:hover {
+      background: #2a2a2a;
+    }
+
+    .preset-name {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text-light);
+      padding: 8px 12px;
+      border-radius: 6px;
+      min-width: 150px;
+      text-align: center;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .export-btn {
+      background: var(--btn-primary);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+
+    .export-btn:hover {
+      background: #3700b3;
+    }
+
+    .copy-btn {
+      background: var(--btn-secondary);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .upload-prompt {
+      color: #666;
+      text-align: center;
+      padding: 40px 20px;
+      border: 2px dashed #ccc;
+      border-radius: 12px;
+      margin: 20px;
+      background: rgba(255,255,255,0.5);
+      backdrop-filter: blur(10px);
+    }
+
+    .upload-prompt h3 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .upload-prompt p {
+      color: #666;
+      font-size: 0.9em;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .main-container {
+        flex-direction: column;
+      }
+      
+      .sidebar {
+        width: 100%;
+        border-left: none;
+        border-top: 1px solid var(--border);
+        max-height: 40vh;
+      }
+      
+      .upload-controls {
+        flex-wrap: wrap;
+      }
+      
+      footer {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }

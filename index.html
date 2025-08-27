@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skriinshot</title>
+  <meta name="description" content="Make your screenshots look beautiful with custom backgrounds">
+  
+  <!-- PWA Meta Tags -->
+  <meta name="theme-color" content="#4a00e0">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.0/dist/html2canvas.min.js"></script>
+  <link rel="stylesheet" href="/styles.css"> 
+  
+  <style>
+    /* Add any additional styles you need here */
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Skriinshot</h1>
+    <div class="upload-controls">
+      <button class="upload-btn" onclick="triggerFileUpload()">📁 Upload Image</button>
+      <button class="remove-btn" id="remove-btn" onclick="removeImage()">🗑️ Remove Image</button>
+    </div>
+  </header>
+
+  <div class="main-container">
+    <div class="preview-area" id="preview-area">
+      <div class="scene-container" id="scene">
+        <div class="upload-prompt" id="upload-prompt">
+          <h3>📸 Upload Your Screenshot</h3>
+          <p>Drag & drop your image here or use the upload button above</p>
+        </div>
+        <div class="image-container" id="image-container" style="display:none;">
+          <img id="uploaded-image" />
+          <div class="resize-handle top-left"></div>
+          <div class="resize-handle top-right"></div>
+          <div class="resize-handle bottom-left"></div>
+          <div class="resize-handle bottom-right"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="section">
+        <h3>📐 RATIO / SIZE</h3>
+        <div class="btn-group">
+          <button class="btn active" data-ratio="auto">Auto</button>
+          <button class="btn" data-ratio="4:3">4:3</button>
+          <button class="btn" data-ratio="3:2">3:2</button>
+          <button class="btn" data-ratio="16:9">16:9</button>
+          <button class="btn" data-ratio="1:1">1:1</button>
+          <button class="btn" data-ratio="3:4">3:4</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>🎨 Solid Color</h3>
+        <div class="color-controls">
+          <input type="color" id="color-picker" value="#ffffff" class="color-picker-input">
+          <span id="color-value" style="margin-left: 10px; font-size: 14px; color: #ccc;">#ffffff</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>🖼️ Image Backgrounds</h3>
+        <div class="image-backgrounds">
+          <div class="img-bg-option" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=400&h=300&fit=crop');" data-bg-url="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1200&h=800&fit=crop"></div>
+          <div class="img-bg-option" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop');" data-bg-url="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=800&fit=crop"></div>
+          <div class="img-bg-option" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=400&h=300&fit=crop');" data-bg-url="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1200&h=800&fit=crop"></div>
+          <div class="img-bg-option" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&h=300&fit=crop');" data-bg-url="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1200&h=800&fit=crop"></div>
+          <div class="img-bg-option" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=400&h=300&fit=crop');" data-bg-url="https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=1200&h=800&fit=crop"></div>
+          <div class="img-bg-option" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=400&h=300&fit=crop');" data-bg-url="https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1200&h=800&fit=crop"></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>🌈 Gradients</h3>
+        <div class="gradient-options">
+          <div class="gradient-option" data-gradient="purple-blue"></div>
+          <div class="gradient-option" data-gradient="pink-purple"></div>
+          <div class="gradient-option" data-gradient="orange-yellow"></div>
+          <div class="gradient-option" data-gradient="blue-teal"></div>
+        </div>
+      </div>
+      <!-- Add this somewhere in your sidebar HTML -->
+
+      
+      <div class="section">
+        <h3>✨ Effects</h3>
+        <div class="effects-controls">
+          <label for="effect-selector">Apply Effect:</label>
+          <select id="effect-selector">
+            <option value="">-- None --</option>
+            <option value="effect-skew-basic">Basic Skew</option>
+            <option value="effect-glow-blue">Blue Glow</option>
+            <option value="effect-vintage">Vintage</option>
+            <option value="effect-3d-tilt">3D Tilt</option>
+            <!-- Add more options here as you define more CSS classes -->
+          </select>
+          <button id="remove-effect-btn" style="margin-top: 10px;">Remove Effect</button>
+        </div>
+      </div>
+
+
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="preset-controls">
+      <span>Preset:</span>
+      <button class="preset-btn" onclick="savePreset()">💾 Save</button>
+      <button class="preset-btn" onclick="loadPreset()">📂 Load</button>
+      <button class="preset-btn" onclick="deletePreset()">🗑️ Delete</button>
+      <input type="text" class="preset-name" value="My Preset" placeholder="Preset Name">
+    </div>
+    <div class="action-buttons">
+      <button class="copy-btn" onclick="copyToClipboard()">📋 Copy</button>
+      <button class="export-btn" onclick="exportAsPNG()">💾 Export PNG</button>
+    </div>
+  </footer>
+  
+    <!-- [EXISTING SCRIPT TAGS] -->
+    <script src="/script.js"></script>
+
+    <!-- [NEW SCRIPT FOR EFFECTS LOGIC] -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const effectSelector = document.getElementById('effect-selector');
+            const removeEffectBtn = document.getElementById('remove-effect-btn');
+            const imageContainer = document.getElementById('image-container'); // Assuming this ID is correct
+
+            // Ensure elements exist before attaching listeners
+            if (effectSelector && removeEffectBtn && imageContainer) {
+                // Handle effect selection change
+                effectSelector.addEventListener('change', function () {
+                    const selectedEffectClass = this.value;
+
+                    // 1. Remove all existing effect classes
+                    // Define a list of all possible effect classes for clean removal
+                    const allEffectClasses = [
+                        'effect-skew-basic',
+                        'effect-glow-blue',
+                        'effect-vintage',
+                        'effect-3d-tilt'
+                        // Add any new effect classes here too
+                    ];
+                    allEffectClasses.forEach(cls => imageContainer.classList.remove(cls));
+
+                    // 2. Apply the newly selected effect class (if any)
+                    if (selectedEffectClass) {
+                        imageContainer.classList.add(selectedEffectClass);
+                    }
+                });
+
+                // Handle remove effect button click
+                removeEffectBtn.addEventListener('click', () => {
+                    // Reset the dropdown to "None"
+                    effectSelector.value = '';
+
+                    // Remove all effect classes (same list as above)
+                    const allEffectClasses = [
+                        'effect-skew-basic',
+                        'effect-glow-blue',
+                        'effect-vintage',
+                        'effect-3d-tilt'
+                        // Add any new effect classes here too
+                    ];
+                    allEffectClasses.forEach(cls => imageContainer.classList.remove(cls));
+                });
+            } else {
+                console.warn("Effect UI elements or imageContainer not found. Effects feature might not work.");
+            }
+        });
+    </script>
+    <!-- [END NEW SCRIPT FOR EFFECTS LOGIC] -->
+
+</body>
+</html>
+  
+  <!-- PWA Registration -->
+  <script>
+    // Register service worker for PWA functionality
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then((registration) => {
+            console.log('SW registered: ', registration);
+          })
+          .catch((registrationError) => {
+            console.log('SW registration failed: ', registrationError);
+          });
+      });
+    }
+
+    // Install prompt handling
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      // Prevent Chrome 67 and earlier from automatically showing the prompt
+      e.preventDefault();
+      // Stash the event so it can be triggered later
+      deferredPrompt = e;
+    });
+  </script>
+</body>
+</html>
